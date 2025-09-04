@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tarefas dos meninos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Tarefas dos meninos</h1>
+    <div class="controls">
+      <label for="kidSelect">Criança:</label>
+      <select id="kidSelect">
+        <option value="Daniel">Daniel</option>
+        <option value="Lucas">Lucas</option>
+      </select>
+      <div id="dateLabel"></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="table-wrap">
+      <table id="tasksTable" aria-label="Tabela de tarefas">
+        <thead>
+          <tr>
+            <th>Tarefa</th>
+            <th>Status</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <div class="actions-row">
+      <button id="addTaskBtn">Adicionar tarefa</button>
+      <button id="resetBtn" title="Resetar dados para o estado inicial">Resetar para o estado inicial</button>
+    </div>
+  </main>
+
+  <!-- Modal structure -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <h3 id="modalTitle">Modal</h3>
+      <div id="modalBody"></div>
+      <div class="modal-footer">
+        <button id="modalCancel">Cancelar</button>
+        <button id="modalConfirm">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <template id="taskRowTpl">
+    <tr>
+      <td class="task-title"></td>
+      <td class="task-status"></td>
+      <td class="task-actions"></td>
+    </tr>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

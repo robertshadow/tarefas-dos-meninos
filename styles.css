@@ -1,0 +1,45 @@
+*{box-sizing:border-box;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;}
+:root{
+  --yellow:#f0b429;
+  --green:#2ecc71;
+  --red:#e74c3c;
+  --bg:#f7f7f8;
+  --card:#ffffff;
+  --muted:#666;
+}
+body{margin:0;background:var(--bg);color:#222;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+header{width:100%;max-width:900px;margin:18px;padding:12px;display:flex;justify-content:space-between;align-items:center}
+h1{margin:0;font-size:20px}
+.controls{display:flex;gap:12px;align-items:center}
+#dateLabel{font-size:14px;color:var(--muted)}
+main{width:100%;max-width:900px;background:transparent;padding:0 12px 40px}
+.table-wrap{background:var(--card);border-radius:12px;padding:10px;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+table{width:100%;border-collapse:collapse}
+thead th{text-align:left;padding:10px 8px;border-bottom:1px solid #eee;font-weight:600}
+tbody td{padding:10px 8px;border-bottom:1px solid #f1f1f1;vertical-align:middle}
+.task-title{width:60%}
+.task-status{width:20%}
+.task-actions{width:20%}
+.status-badge{display:inline-block;padding:6px 10px;border-radius:999px;color:#fff;font-weight:600}
+.status-pendente{background:var(--yellow);color:#222}
+.status-concluida{background:var(--green)}
+.status-nao{background:var(--red)}
+button{cursor:pointer}
+.task-actions button{margin-right:6px;padding:6px 8px;border-radius:8px;border:0;background:#efefef}
+.actions-row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+#addTaskBtn,#resetBtn{padding:8px 12px;border-radius:8px;border:0;background:#2d8cf0;color:#fff}
+
+.modal{position:fixed;inset:0;background:rgba(0,0,0,0.4);display:flex;align-items:center;justify-content:center;z-index:50}
+.modal.hidden{display:none}
+.modal-content{width:min(640px,95%);background:var(--card);padding:16px;border-radius:12px}
+.modal-footer{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.modal-footer button{padding:8px 12px;border-radius:8px;border:0}
+input[type="text"],textarea,select{padding:8px;border-radius:8px;border:1px solid #ddd;width:100%}
+.days-grid{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.day-checkbox{display:flex;align-items:center;gap:6px;background:#fafafa;padding:8px;border-radius:8px;border:1px solid #eee}
+@media (max-width:600px){
+  .task-title{width:55%}
+  .task-status,.task-actions{display:none}
+  thead th:nth-child(2),thead th:nth-child(3){display:none}
+}
+.footer-note{font-size:13px;color:var(--muted);margin-top:8px}
